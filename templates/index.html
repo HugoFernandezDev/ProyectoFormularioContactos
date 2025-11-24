@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Contacto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+    <div class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow">
+        <h1 class="text-2xl font-semibold mb-4">Registrar Contacto</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, msg in messages %}
+        <div class="p-3 mb-2 rounded {{ 'bg-green-200' if category=='success' else 'bg-red-200' }}">
+            {{ msg }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form action="/" method="POST" class="space-y-4">
+            <input name="name" required placeholder="Nombre" class="w-full p-2 border rounded">
+            <input name="email" type="email" required placeholder="Correo" class="w-full p-2 border rounded">
+            <input name="phone" placeholder="Teléfono (opcional)" class="w-full p-2 border rounded">
+            <button class="bg-indigo-600 text-white px-4 py-2 rounded">Guardar</button>
+        </form>
+
+        <a href="/contacts" class="text-indigo-600 block mt-4">Ver Contactos</a>
+    </div>
+</body>
+</html>
+
